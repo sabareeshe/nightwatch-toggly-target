@@ -185,7 +185,13 @@ class TogglyClientInstance {
   }
 
   private cacheDefinitionsRevision(revision: string | null | undefined): void {
-    if (revision && this.hasDefinitionsBody) this.definitionsRevision = revision.replace(/^"+|"+$/g, '');
+    if (revision && this.hasDefinitionsBody) {
+      let start = 0;
+      let end = revision.length;
+      while (start < end && revision[start] === '"') start++;
+      while (end > start && revision[end - 1] === '"') end--;
+      this.definitionsRevision = revision.slice(start, end);
+    }
   }
 
   private clearDefinitionsRevision(): void {
